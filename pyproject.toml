@@ -1,0 +1,17 @@
+[project]
+name = "relay-crm-workflow"
+version = "0.1.0"
+description = "Website enquiries into the CRM with an owner, a dated follow-up and staff-approved replies"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi==0.165.0",
+    "uvicorn==0.54.0",
+    "httpx==0.28.1",
+    "tzdata==2026.6",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+]

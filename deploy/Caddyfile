@@ -1,0 +1,9 @@
+# Caddy obtains and renews the HTTPS certificate for RELAY_DOMAIN automatically.
+{$RELAY_DOMAIN} {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+	request_body {
+		max_size 32KB
+	}
+	reverse_proxy relay:8000
+}

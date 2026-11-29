@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Runtime state (the SQLite workspace and demo sandboxes live in data/)
+data/
+instance/
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite3
+*.sqlite3-journal
+*.log
+
+# Local settings
+.env
+deploy/.env
