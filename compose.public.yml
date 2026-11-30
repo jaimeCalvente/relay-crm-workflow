@@ -1,0 +1,65 @@
+# Public Relay demo behind Caddy (automatic HTTPS). See "Host the public demo" in README.md.
+# Run: docker compose -f compose.public.yml --env-file deploy/.env up -d --build
+name: relay-public-demo
+services:
+  relay:
+    build:
+      context: .
+    # Only Caddy can reach this port, so trusting its forwarded client address is safe and
+    # keeps per-visitor rate limits working.
+    command: ["uvicorn", "app.relay:app", "--host", "0.0.0.0", "--port", "8000",
+              "--proxy-headers", "--forwarded-allow-ips", "*", "--no-access-log"]
+    environment:
+      RELAY_PUBLIC_DEMO: "1"
+      RELAY_ALLOWED_HOSTS: "${RELAY_DOMAIN:?Set RELAY_DOMAIN},127.0.0.1,localhost"
+      RELAY_ORIGIN: "https://${RELAY_DOMAIN}"
+      RELAY_SECRET: "${RELAY_SECRET:?Set RELAY_SECRET to at least 32 random characters}"
+      RELAY_STAFF_PASSCODE: relay-demo
+      RELAY_CRM_MODE: local
+      RELAY_DB_PATH: /data/relay.db
+      RELAY_SANDBOX_DIR: /data/sandboxes
+      RELAY_SANDBOX_SECONDS: "7200"
+      RELAY_MAX_SANDBOXES: "200"
+    expose:
+      - "8000"
+    # Sandboxes are disposable: they live in memory and disappear on restart.
+    tmpfs:
+      - /data:size=256m,mode=1777
+      - /tmp:size=16m
+    read_only: true
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 1.0
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "2"
+
+  caddy:
+    image: caddy:2.10.0
+    depends_on:
+      - relay
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      RELAY_DOMAIN: "${RELAY_DOMAIN}"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+    mem_limit: 128m
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "2"
+
+volumes:
+  caddy_data:
+  caddy_config:

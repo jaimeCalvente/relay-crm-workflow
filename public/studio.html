@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Relay Studio connects website forms, CRM and email for small service businesses.">
+<title>Relay Studio – Forms, CRM and email for small teams</title>
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/studio.css">
+<link rel="stylesheet" href="/assets/intake.css">
+<script defer src="/assets/common.js"></script>
+<script defer src="/assets/intake.js"></script>
+</head>
+<body class="studio-page">
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-strip" data-demo-only>Relay Studio is a fictional consultancy and this site is a working portfolio demo. Please use made-up details.</div>
+<header class="site-header">
+  <div class="container site-header-inner">
+    <a class="logo" href="/"><img src="/assets/favicon.svg" alt="" width="28" height="28">Relay Studio</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#services">Services</a>
+      <a href="#approach">How we work</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-quiet" href="/workspace">Staff sign-in</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero container" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <h1 id="hero-title">We connect your website forms, CRM and email.</h1>
+      <p class="lead">Relay Studio helps small service businesses stop losing enquiries between the contact form and the follow-up. Each enquiry is saved once, matched to the right contact, given an owner and a date, and answered with a reply your team has checked.</p>
+      <p class="lead">Make room for client work instead of copying details from one tool to the next.</p>
+      <p class="hero-actions"><a class="button primary" href="#contact">Send an enquiry</a><a href="#services">See what we do</a></p>
+    </div>
+    <aside class="hero-facts" aria-label="At a glance">
+      <dl>
+        <dt>Who we work with</dt>
+        <dd>Studios, trades and practices with roughly 2 to 30 people.</dd>
+        <dt>Tools we connect</dt>
+        <dd>Website forms, HubSpot and other CRMs, Gmail and Outlook, shared spreadsheets.</dd>
+        <dt>A typical first project</dt>
+        <dd>Two to four weeks, fixed price, from €1,000.</dd>
+      </dl>
+    </aside>
+  </section>
+
+  <section class="section container" id="services" aria-labelledby="services-title">
+    <div class="section-head">
+      <h2 id="services-title">Services</h2>
+      <p>Most projects start small and build on the tools you already pay for.</p>
+    </div>
+    <div class="services">
+      <article>
+        <h3>Workflow consulting</h3>
+        <p>We follow a real enquiry through your business, find where it stalls and agree what to fix first.</p>
+        <ul><li>Process mapping</li><li>Review of your current tools</li><li>A short plan with a fixed price</li></ul>
+        <a href="/inquiry?service=workflow_review">Ask about a workflow review</a>
+      </article>
+      <article>
+        <h3>Connected systems</h3>
+        <p>We link your website form, CRM and inbox so details are typed once and every follow-up has an owner and a date.</p>
+        <ul><li>Form and CRM integrations</li><li>Follow-up tasks and reminders</li><li>Reply templates with approval</li></ul>
+        <a href="/inquiry?service=systems_integration">Ask about connecting your tools</a>
+      </article>
+      <article>
+        <h3>Purpose-built software</h3>
+        <p>When nothing off the shelf fits, we build a small tool that does, shaped around the people who will use it.</p>
+        <ul><li>Internal workspaces</li><li>Client-facing tools</li><li>Documentation and handover</li></ul>
+        <a href="/inquiry?service=custom_tools">Ask about a custom tool</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section container approach" id="approach" aria-labelledby="approach-title">
+    <div class="section-head">
+      <h2 id="approach-title">How we work</h2>
+      <p>No long discovery phase. You talk to the people who do the work.</p>
+    </div>
+    <dl class="steps">
+      <div><dt>A first call</dt><dd>Half an hour to walk through an ordinary week, the tools you use and where things slip. Nothing to prepare.</dd></div>
+      <div><dt>A written scope</dt><dd>A one-page plan with the price and what is included, agreed before any work starts.</dd></div>
+      <div><dt>A tested handover</dt><dd>We try the awkward cases with your team, fix what comes up and leave notes they can follow.</dd></div>
+    </dl>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="container contact-inner">
+      <div class="contact-text">
+        <h2 id="contact-title">Send an enquiry</h2>
+        <p>A rough description is enough. We reply within two working days, usually with a few questions or a time for a call.</p>
+        <p class="contact-small">Prefer to start on a separate page? Use the <a href="/inquiry">enquiry form</a>.</p>
+      </div>
+      <div class="enquiry-panel">
+        <form id="intake-form">
+          <div class="form-tools" data-demo-only><button type="button" id="fill-example" class="link-button" data-demo-only disabled>Fill with example</button></div>
+          <div class="field-pair">
+            <label class="field">Your name<input name="name" minlength="2" maxlength="80" autocomplete="off" required></label>
+            <label class="field">Business name<input name="company" minlength="2" maxlength="100" autocomplete="off" required></label>
+          </div>
+          <label class="field"><span id="email-label">Email</span><input type="email" name="email" maxlength="120" placeholder="you@company.test" aria-describedby="email-help" autocomplete="off" required></label>
+          <p id="email-help" class="field-help">This demo only accepts made-up addresses ending in .test.</p>
+          <label class="field">What would help most?<select name="service" required><option value="">Choose one</option><option value="workflow_review">Workflow consulting</option><option value="systems_integration">Connected systems</option><option value="custom_tools">Purpose-built software</option><option value="other">Not sure yet</option></select></label>
+          <label class="field">Where does work get stuck?<textarea name="details" rows="5" minlength="12" maxlength="2000" placeholder="What happens today, and what would you like to change?" required></textarea></label>
+          <label class="field">Tools you use now <span class="optional">(optional)</span><input name="current_tools" maxlength="400" placeholder="For example Gmail, Google Sheets, Notion" autocomplete="off"></label>
+          <div class="field-pair">
+            <label class="field">Budget<select name="budget" required><option value="">Choose a range</option><option value="unknown">Still planning</option><option value="under-1000">Under €1,000</option><option value="1000-5000">€1,000–€5,000</option><option value="over-5000">Over €5,000</option></select></label>
+            <label class="field">When would you like to start?<select name="timeline" required><option value="">Choose a timeline</option><option value="soon">Within 30 days</option><option value="later">In 1–3 months</option><option value="unknown">Flexible or unsure</option></select></label>
+          </div>
+          <label class="honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+          <div class="form-submit"><button class="button primary" type="submit">Send enquiry</button></div>
+          <p id="intake-status" class="feedback" role="status"></p>
+        </form>
+        <section id="receipt" class="receipt" hidden aria-labelledby="receipt-heading">
+          <h3 id="receipt-heading" tabindex="-1">Thanks, your enquiry has arrived</h3>
+          <p>Your reference is <strong id="reference"></strong>. We'll reply within two working days.</p>
+          <div class="receipt-actions"><button class="button" id="new-inquiry" type="button">Send another enquiry</button><a href="/workspace" data-demo-only>Open the staff desk</a></div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container site-footer-inner">
+    <p><strong>Relay Studio</strong><br>Forms, CRM and email for small service teams.</p>
+    <nav aria-label="Footer"><a href="#services">Services</a><a href="#contact">Contact</a><a href="/workspace">Staff sign-in</a></nav>
+    <p class="copyright">© 2026 Relay Studio</p>
+  </div>
+</footer>
+</body>
+</html>

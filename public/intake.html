@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Send Relay Studio an enquiry about your forms, CRM and email.">
+<title>Send an enquiry – Relay Studio</title>
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/studio.css">
+<link rel="stylesheet" href="/assets/intake.css">
+<script defer src="/assets/common.js"></script>
+<script defer src="/assets/intake.js"></script>
+</head>
+<body class="intake-page">
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-strip" data-demo-only>Relay Studio is a fictional consultancy and this site is a working portfolio demo. Please use made-up details.</div>
+<header class="site-header">
+  <div class="container site-header-inner">
+    <a class="logo" href="/"><img src="/assets/favicon.svg" alt="" width="28" height="28">Relay Studio</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/#services">Services</a>
+      <a href="/#approach">How we work</a>
+      <a class="nav-quiet" href="/workspace">Staff sign-in</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="container intake-layout">
+  <div class="intake-intro">
+    <h1>Send an enquiry</h1>
+    <p>Tell us what happens today when someone gets in touch, and what you would like to change. A rough description is enough.</p>
+    <h2>What happens next</h2>
+    <p>One of us reads your enquiry, takes it on and replies within two working days, usually with a few questions or a time for a call.</p>
+  </div>
+  <div class="enquiry-panel">
+    <form id="intake-form">
+      <div class="form-tools" data-demo-only><button type="button" id="fill-example" class="link-button" data-demo-only disabled>Fill with example</button></div>
+      <div class="field-pair">
+        <label class="field">Your name<input name="name" minlength="2" maxlength="80" autocomplete="off" required></label>
+        <label class="field">Business name<input name="company" minlength="2" maxlength="100" autocomplete="off" required></label>
+      </div>
+      <label class="field"><span id="email-label">Email</span><input type="email" name="email" maxlength="120" placeholder="you@company.test" aria-describedby="email-help" autocomplete="off" required></label>
+      <p id="email-help" class="field-help">This demo only accepts made-up addresses ending in .test.</p>
+      <label class="field">What would help most?<select name="service" required><option value="">Choose one</option><option value="workflow_review">Workflow consulting</option><option value="systems_integration">Connected systems</option><option value="custom_tools">Purpose-built software</option><option value="other">Not sure yet</option></select></label>
+      <label class="field">Where does work get stuck?<textarea name="details" rows="5" minlength="12" maxlength="2000" placeholder="What happens today, and what would you like to change?" required></textarea></label>
+      <label class="field">Tools you use now <span class="optional">(optional)</span><input name="current_tools" maxlength="400" placeholder="For example Gmail, Google Sheets, Notion" autocomplete="off"></label>
+      <div class="field-pair">
+        <label class="field">Budget<select name="budget" required><option value="">Choose a range</option><option value="unknown">Still planning</option><option value="under-1000">Under €1,000</option><option value="1000-5000">€1,000–€5,000</option><option value="over-5000">Over €5,000</option></select></label>
+        <label class="field">When would you like to start?<select name="timeline" required><option value="">Choose a timeline</option><option value="soon">Within 30 days</option><option value="later">In 1–3 months</option><option value="unknown">Flexible or unsure</option></select></label>
+      </div>
+      <label class="honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="form-submit"><button class="button primary" type="submit">Send enquiry</button></div>
+      <p id="intake-status" class="feedback" role="status"></p>
+    </form>
+    <section id="receipt" class="receipt" hidden aria-labelledby="receipt-heading">
+      <h2 id="receipt-heading" tabindex="-1">Thanks, your enquiry has arrived</h2>
+      <p>Your reference is <strong id="reference"></strong>. We'll reply within two working days.</p>
+      <div class="receipt-actions"><button class="button" id="new-inquiry" type="button">Send another enquiry</button><a href="/workspace" data-demo-only>Open the staff desk</a></div>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container site-footer-inner">
+    <p><strong>Relay Studio</strong><br>Forms, CRM and email for small service teams.</p>
+    <nav aria-label="Footer"><a href="/#services">Services</a><a href="/">Home</a><a href="/workspace">Staff sign-in</a></nav>
+    <p class="copyright">© 2026 Relay Studio</p>
+  </div>
+</footer>
+</body>
+</html>
