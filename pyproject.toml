@@ -3,6 +3,9 @@ name = "relay-crm-workflow"
 version = "0.1.0"
 description = "Website enquiries into the CRM with an owner, a dated follow-up and staff-approved replies"
 requires-python = ">=3.14"
+license = "LicenseRef-Proprietary"
+license-files = ["LICENSE"]
+classifiers = ["Private :: Do Not Upload"]
 dependencies = [
     "fastapi==0.165.0",
     "uvicorn==0.54.0",
@@ -15,3 +18,6 @@ dev = [
     "pytest==9.2.0",
     "ruff==0.17.6",
 ]
+
+[tool.uv]
+package = false

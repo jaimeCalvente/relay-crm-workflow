@@ -169,3 +169,9 @@ The 23 tests cover:
 - Qualification and reply drafts are fixed rules and templates, not AI.
 - Rate limits, sign-out revocations and public sandboxes are held in memory, so run one app process. Restarting ends existing staff sessions unless `RELAY_SECRET` is set.
 - Edits to the next step in the desk stay local. They are not pushed back to the CRM task.
+
+## Licence
+
+Proprietary, all rights reserved. Use requires a written licence agreement ([LICENSE](LICENSE)).
+
+[Third-party licence audit](docs/third-party-licences.md)
