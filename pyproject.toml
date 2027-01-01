@@ -7,16 +7,16 @@ license = "LicenseRef-Proprietary"
 license-files = ["LICENSE"]
 classifiers = ["Private :: Do Not Upload"]
 dependencies = [
-    "fastapi==0.165.0",
-    "uvicorn==0.54.0",
-    "httpx==0.28.1",
+    "fastapi==0.170.1",
+    "uvicorn==0.58.0",
+    "httpx==0.29.0",
     "tzdata==2026.6",
 ]
 
 [dependency-groups]
 dev = [
     "pytest==9.2.0",
-    "ruff==0.17.6",
+    "ruff==0.17.8",
 ]
 
 [tool.uv]
